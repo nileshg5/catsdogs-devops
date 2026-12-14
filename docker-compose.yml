@@ -1,0 +1,23 @@
+services:
+  web:
+    build: .
+    image: ${DU}/catsdogs:v1
+    ports:
+      - "3000:3000"
+    environment:
+      MONGO_URL: mongodb://mongo:27017/pets
+    depends_on:
+      - mongo
+    restart: on-failure
+    networks:
+      - petnet
+  mongo:
+    image: mongo:7
+    volumes:
+      - mongodata:/data/db
+    networks:
+      - petnet
+volumes:
+  mongodata:
+networks:
+  petnet:
