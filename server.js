@@ -29,7 +29,7 @@ app.get("/", async (req, res) => {
   <form method="post" action="/vote">
   <button name="pet" value="cats">Cats ${total.cats}</button>
   <button name="pet" value="dogs">Dogs ${total.dogs}</button>
-  </form>`);
+  </form><p>Vote for your favourite</p>`);
 });
 
 app.post("/vote", async (req, res) => {
